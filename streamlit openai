@@ -1,0 +1,36 @@
+import streamlit as st
+import openai # Or use Gemini API
+
+# Simple session state to track "Free Uses" (Simulating Monetization)
+if 'usage_count' not in st.session_state:
+    st.session_state.usage_count = 0
+
+st.set_page_config(page_title="SwiftSolve AI | Video-to-Viral", page_icon="⚡")
+
+st.title("⚡ SwiftSolve: Video-to-Viral")
+st.subheader("Turn long videos into high-engagement clips.")
+
+# Monetization Guardrail
+if st.session_state.usage_count >= 3:
+    st.error("⚠️ You've reached your free limit! Upgrade to SwiftSolve Pro for $15/mo.")
+    if st.button("Get Pro Access Now"):
+        st.write("Redirecting to Stripe...") # Here you'd link your payment page
+else:
+    video_url = st.text_input("Paste YouTube or Video Link:")
+    transcript = st.text_area("Or paste the transcript here:")
+
+    if st.button("Generate Viral Clips"):
+        with st.spinner("AI is analyzing for viral hooks..."):
+            # This is where the AI logic lives
+            # For the MVP, we'll simulate the output
+            st.session_state.usage_count += 1
+            
+            st.success(f"Analysis Complete! (Free uses remaining: {3 - st.session_state.usage_count})")
+            
+            st.markdown("### 🎯 Suggested Clips")
+            st.info("**Clip 1 (0:45 - 1:15):** The 'Controversial Take' hook. Perfect for TikTok.")
+            st.info("**Clip 2 (3:20 - 4:05):** The 'Step-by-Step' tutorial. High save rate for Instagram.")
+            
+            st.markdown("### ✍️ Generated Captions")
+            st.code("Why 99% of creators fail in 2026... (and how to fix it) #growth #ai")
+
